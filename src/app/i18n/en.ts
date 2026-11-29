@@ -59,6 +59,7 @@ export const EN: Dict = {
       amountPlaceholder: '0',
       back: 'Back',
       save: 'Add',
+      momoPlaceholder: 'E.g. MTN MoMo, Moov Money, Djamo',
     },
     reveal: {
       caption: 'Your net worth is no longer zero.',
@@ -82,7 +83,13 @@ export const EN: Dict = {
       vehicle: 'Vehicle',
       cash: 'Cash',
       tontine: 'Tontine',
-      other: 'Other',
+      mobileMoneyOther: 'Other mobile money',
+      brvm: 'BRVM stocks / funds',
+    },
+    brvm: {
+      prompt: 'Your BRVM holdings have their own path.',
+      body: 'BRVM stocks and FCP funds are entered one title at a time, with the official price and your number of units, so their value then follows the market on its own. At the end of these three steps you land straight on the securities catalog. Start here with an account or some savings, or skip this step.',
+      later: 'Got it, I will add them afterwards',
     },
     done: 'All set. Welcome to Omaad.',
   },

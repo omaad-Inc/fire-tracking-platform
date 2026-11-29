@@ -14,7 +14,7 @@ import { CurrencyService } from '../../core/services/currency.service';
 import { DashboardService } from '../service/dashboard.service';
 import { AssetsStateService } from '../service/assets-state.service';
 import { ApiService } from '../../core/services/api.service';
-import { takeRegisterIntentUrl } from '../../core/util/register-intent';
+import { stashRegisterIntent, takeRegisterIntentUrl } from '../../core/util/register-intent';
 
 /**
  * The first-run concierge (S12 Phase 6, tasks 2.7/2.8). Auto-launched full-screen
@@ -33,15 +33,24 @@ import { takeRegisterIntentUrl } from '../../core/util/register-intent';
  * renders the tap affordances and the net-worth reveal (0 -> X count-up). Skippable
  * at every step, no dead-ends.
  *
- * Catalog rule ([[catalog-scope-wa-first]]): the tiles only offer categories that
- * need NO predefined instrument list. BRVM stocks are deliberately absent — the
- * real BRVM flow needs the 47-instrument picker (ticker + price per share +
- * quantity, add-asset-page) and create_asset carries no ticker field, so a tile
- * here could only produce a tickerless stocks_brvm asset the quote engine can
- * never revalue. BRVM is added properly from inside the app.
+ * Catalog rule ([[catalog-scope-wa-first]]): the tiles only WRITE categories that
+ * need no predefined instrument list. The real BRVM flow needs the instrument
+ * picker (ticker + price per share + quantity, add-asset-page) and create_asset
+ * carries no ticker field, so a tile here could only produce a tickerless
+ * stocks_brvm asset the quote engine can never revalue.
+ *
+ * Grid v2 (owner 2026-11-29, after a prod audit of the first grid): "Autre" is
+ * gone, it was absorbing BRVM/FCP holdings typed by hand ("BRVM 400 000", "FCP
+ * BRIDGE": never quoted, never revalued, absent from Analyse BRVM) and mobile
+ * money from outside Senegal (MTN Benin, Djamo). Each gap has its own tile now:
+ * a third mobile-money tile with a free name, and an "Actions BRVM / FCP" card
+ * that writes NOTHING, explains that titles are entered with the official price,
+ * and stashes the 'brvm' register intent so the first in-app screen after these
+ * steps is the BRVM picker. "Vehicule" (4 prod rows, a depreciating guess) is
+ * gone too; anything else goes through Patrimoine > Ajouter.
  */
 
-type Beat = 'currency' | 'asset' | 'reveal' | 'objective' | 'done';
+type Beat = 'currency' | 'asset' | 'brvm' | 'reveal' | 'objective' | 'done';
 type Ccy = 'XOF' | 'XAF' | 'EUR' | 'USD';
 type OnbTool = 'update_user_ai_profile' | 'create_asset' | 'mark_onboarding_complete';
 
@@ -168,6 +177,7 @@ const STEPS = 3;
 
                 <label for="onb-name" class="text-[0.78rem] font-semibold text-white/60">{{ t('concierge.form.nameLabel') }}</label>
                 <input id="onb-name" #nameInput pInputText type="text"
+                       [placeholder]="selectedTile()?.key === 'momo' ? t('concierge.form.momoPlaceholder') : ''"
                        class="w-full !bg-white/5 !text-white !border !border-white/20 !rounded-xl !px-4 !py-3 !text-[0.95rem] focus:!border-ochre-500/70 focus:!shadow-none"
                        [ngModel]="assetName()" (ngModelChange)="assetName.set($event)"
                        [disabled]="streaming()" (keyup.enter)="submitAsset()" />
@@ -182,6 +192,24 @@ const STEPS = 3;
                 </button>
               </div>
             }
+          }
+
+          @case ('brvm') {
+            <!-- No form: a listed title needs the catalog picker. The card says
+                 so and the primary button records the intent (the picker is the
+                 first in-app screen after these steps). -->
+            <div class="flex flex-col gap-3" data-testid="onb-brvm-card">
+              <div class="flex items-start gap-3 px-4 py-4 rounded-2xl bg-ochre-500/15 border border-ochre-500/30">
+                <span class="onb-tok"><i class="pi pi-chart-line" aria-hidden="true"></i></span>
+                <p class="flex-1 text-left text-[0.92rem] leading-relaxed text-white/85">{{ t('concierge.brvm.body') }}</p>
+              </div>
+              <button type="button" pRipple (click)="acknowledgeBrvm()" class="onb-btn onb-btn-primary mt-1">
+                {{ t('concierge.brvm.later') }}
+              </button>
+              <button type="button" (click)="cancelTile()" class="onb-btn onb-btn-ghost">
+                {{ t('concierge.form.back') }}
+              </button>
+            </div>
           }
 
           @case ('reveal') {
@@ -359,19 +387,20 @@ export class OnboardingPage implements OnDestroy {
 
     readonly firstName = computed(() => this.tokens.user()?.first_name?.trim() || '');
 
-    /** Only categories that need NO predefined instrument list (see the class
-     *  doc): BRVM lives in the app's picker, never here. */
+    /** Grid v2 (class doc): every tile but the last writes a category that needs
+     *  no predefined list; the BRVM / FCP tile opens the explanation card and
+     *  writes nothing (its `category` is informational). */
     readonly tiles = computed<Tile[]>(() => {
         const T = (k: string) => this.i18n.t(k);
         return [
             { key: 'wave', label: T('concierge.tiles.wave'), category: 'mobile_money', icon: 'pi-wallet' },
             { key: 'om', label: T('concierge.tiles.orangeMoney'), category: 'mobile_money', icon: 'pi-mobile' },
+            { key: 'momo', label: T('concierge.tiles.mobileMoneyOther'), category: 'mobile_money', icon: 'pi-phone' },
             { key: 'bank', label: T('concierge.tiles.bank'), category: 'savings_account', icon: 'pi-building' },
-            { key: 'realestate', label: T('concierge.tiles.realEstate'), category: 'real_estate', icon: 'pi-home' },
-            { key: 'vehicle', label: T('concierge.tiles.vehicle'), category: 'vehicle', icon: 'pi-car' },
             { key: 'cash', label: T('concierge.tiles.cash'), category: 'cash', icon: 'pi-money-bill' },
             { key: 'tontine', label: T('concierge.tiles.tontine'), category: 'tontine', icon: 'pi-users' },
-            { key: 'other', label: T('concierge.tiles.other'), category: 'other', icon: 'pi-ellipsis-h' },
+            { key: 'realestate', label: T('concierge.tiles.realEstate'), category: 'real_estate', icon: 'pi-home' },
+            { key: 'brvm', label: T('concierge.tiles.brvm'), category: 'stocks_brvm', icon: 'pi-chart-line' },
         ];
     });
 
@@ -388,6 +417,7 @@ export class OnboardingPage implements OnDestroy {
         switch (this.beat()) {
             case 'currency': return 0;
             case 'asset': return 1;
+            case 'brvm': return 1;
             case 'reveal': return 1;
             case 'objective': return 2;
             case 'done': return 2;
@@ -398,6 +428,7 @@ export class OnboardingPage implements OnDestroy {
         switch (this.beat()) {
             case 'currency': return 'concierge.currency.prompt';
             case 'asset': return this.selectedTile() ? 'concierge.form.prompt' : 'concierge.asset.prompt';
+            case 'brvm': return 'concierge.brvm.prompt';
             case 'reveal': return 'concierge.reveal.caption';
             case 'objective': return 'concierge.objective.prompt';
             case 'done': return 'concierge.done';
@@ -437,15 +468,29 @@ export class OnboardingPage implements OnDestroy {
     // ── Beat (b): first asset via a tile ───────────────────────────────────
     selectTile(tile: Tile): void {
         if (this.streaming()) return;
-        this.selectedTile.set(tile);
-        this.assetName.set(tile.key === 'other' ? '' : tile.label);
-        this.setAmount(null);
         this.error.set(null);
-        // "Autre" needs a name first; every other tile is prefilled, so the amount
-        // is the only thing left to type.
-        this.focusField(tile.key === 'other' ? 'name' : 'amount');
+        if (tile.key === 'brvm') {
+            // No amount form: a listed title needs the catalog picker.
+            this.selectedTile.set(null);
+            this.beat.set('brvm');
+            return;
+        }
+        this.selectedTile.set(tile);
+        this.assetName.set(tile.key === 'momo' ? '' : tile.label);
+        this.setAmount(null);
+        // The free-named mobile-money tile needs its operator first; every other
+        // tile is prefilled, so the amount is the only thing left to type.
+        this.focusField(tile.key === 'momo' ? 'name' : 'amount');
     }
-    cancelTile(): void { this.selectedTile.set(null); this.setAmount(null); }
+    cancelTile(): void { this.selectedTile.set(null); this.setAmount(null); this.beat.set('asset'); }
+
+    /** The BRVM / FCP card acknowledged: the first in-app screen after these
+     *  steps is the BRVM picker (register intent 'brvm', consumed by leave()),
+     *  and the tiles come back so a liquid asset can still be added. */
+    acknowledgeBrvm(): void {
+        stashRegisterIntent('brvm');
+        this.beat.set('asset');
+    }
 
     /**
      * Amount keystroke: keep only digits (onboarding captures whole units — the

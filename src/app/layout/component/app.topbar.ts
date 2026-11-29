@@ -297,7 +297,9 @@ export class AppTopbar implements OnInit, OnDestroy {
     }
 
     /** Show the hint only when the real chat is live and this user hasn't met it
-     *  yet. Auto-retires after a few seconds so it never becomes a nag. */
+     *  yet. Auto-retires after 15s so it never becomes a nag (8s until
+     *  2026-11-29: it ran out while the dashboard was still loading behind the
+     *  concierge reveal; a tap anywhere retires it sooner, see below). */
     private maybeShowAssistantHint(): void {
         if (this.hintDecided) return;
         const key = this.seenKey();
@@ -306,7 +308,7 @@ export class AppTopbar implements OnInit, OnDestroy {
         if (!this.flags.aiChat()) return;
         try { if (localStorage.getItem(key) === '1') return; } catch { return; }
         this.assistantHint.set(true);
-        this.hintTimer = setTimeout(() => this.markAssistantSeen(), 8000);
+        this.hintTimer = setTimeout(() => this.markAssistantSeen(), 15000);
         this.attachOutsideDismiss();
     }
 

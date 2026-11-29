@@ -147,22 +147,57 @@ describe('OnboardingPage (concierge)', () => {
         expect(cmp.error()).toBeNull();
     });
 
-    it('offers no BRVM tile — a BRVM stock needs the app catalog picker (ticker + price + qty)', async () => {
+    it('grid v2: no Autre, no Véhicule; the BRVM tile is a card that writes nothing and stashes the brvm intent', async () => {
         const fixture = await setup();
         const cmp = fixture.componentInstance;
 
         const tiles = cmp.tiles();
-        expect(tiles.some(t => t.category === 'stocks_brvm')).toBeFalse();
-        expect(tiles.some(t => t.key === 'brvm')).toBeFalse();
-        // Every remaining tile is a category that needs no predefined list.
-        expect(tiles.map(t => t.category)).toEqual([
-            'mobile_money', 'mobile_money', 'savings_account', 'real_estate',
-            'vehicle', 'cash', 'tontine', 'other',
+        expect(tiles.map(t => t.key)).toEqual([
+            'wave', 'om', 'momo', 'bank', 'cash', 'tontine', 'realestate', 'brvm',
         ]);
+        expect(tiles.some(t => t.category === 'other')).toBeFalse();
+        expect(tiles.some(t => t.category === 'vehicle')).toBeFalse();
 
         cmp.beat.set('asset');
         fixture.detectChanges();
-        expect((fixture.nativeElement as HTMLElement).textContent || '').not.toContain('BRVM');
+        const brvm = tiles.find(t => t.key === 'brvm')!;
+        cmp.selectTile(brvm);
+        fixture.detectChanges();
+        expect(cmp.beat()).toBe('brvm');
+        expect(cmp.selectedTile()).toBeNull();
+        const host = fixture.nativeElement as HTMLElement;
+        expect(host.querySelector('[data-testid="onb-brvm-card"]')).not.toBeNull();
+        expect(host.querySelector('#onb-name')).toBeNull(); // no amount form
+
+        sessionStorage.removeItem('omaad_register_intent');
+        cmp.acknowledgeBrvm();
+        fixture.detectChanges();
+        expect(cmp.beat()).toBe('asset');
+        expect(sessionStorage.getItem('omaad_register_intent')).toBe('brvm');
+        expect(action).not.toHaveBeenCalledWith('create_asset', jasmine.anything());
+
+        // The handoff honours it: the first in-app screen is the BRVM picker.
+        cmp.finishNoObjective();
+        expect(navigate).toHaveBeenCalledWith('/fr/pages/patrimoine/add-asset?category=stocks_brvm', { replaceUrl: true });
+        expect(sessionStorage.getItem('omaad_register_intent')).toBeNull();
+    });
+
+    it('the extra mobile-money tile takes a free operator name', async () => {
+        const fixture = await setup();
+        const cmp = fixture.componentInstance;
+        cmp.beat.set('asset');
+        cmp.selectTile(cmp.tiles().find(t => t.key === 'momo')!);
+        fixture.detectChanges();
+        expect(cmp.assetName()).toBe('');
+        expect(cmp.canSaveAsset()).toBeFalse();
+        cmp.assetName.set('MTN MoMo');
+        cmp.onAmountInput({ target: Object.assign(document.createElement('input'), { value: '45000' }) } as unknown as Event);
+        expect(cmp.canSaveAsset()).toBeTrue();
+        cmp.submitAsset();
+        await tick();
+        expect(action).toHaveBeenCalledWith('create_asset', jasmine.objectContaining({
+            name: 'MTN MoMo', category: 'mobile_money', current_value: 45000,
+        }));
     });
 
     it('groups the amount as it is typed and still writes the raw number', async () => {
