@@ -65,6 +65,7 @@ export const FR = {
       amountPlaceholder: '0',
       back: 'Retour',
       save: 'Ajouter',
+      momoPlaceholder: 'Ex : MTN MoMo, Moov Money, Djamo…',
     },
     reveal: {
       caption: 'Ton patrimoine n\'est plus à zéro.',
@@ -88,7 +89,13 @@ export const FR = {
       vehicle: 'Véhicule',
       cash: 'Espèces',
       tontine: 'Tontine',
-      other: 'Autre',
+      mobileMoneyOther: 'Autre mobile money',
+      brvm: 'Actions BRVM / FCP',
+    },
+    brvm: {
+      prompt: 'Tes titres BRVM ont leur propre parcours.',
+      body: 'Les actions BRVM et les FCP se saisissent titre par titre, avec le cours officiel et ton nombre de parts : leur valeur suit ensuite le marché toute seule. À la fin de ces trois étapes, tu arrives directement sur le catalogue des titres. Commence ici par un compte ou une épargne, ou passe cette étape.',
+      later: 'Compris, je les ajouterai après',
     },
     done: 'Tout est prêt. Bienvenue sur Omaad.',
   },
