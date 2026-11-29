@@ -2397,6 +2397,11 @@ export const EN: Dict = {
     transfer: 'Transfer',
   },
   auth: {
+    logoutConfirm: {
+      title: 'Log out of Omaad?',
+      message: 'You will need to sign in again in this browser. Notifications in this browser will be turned off.',
+      confirm: 'Log out',
+    },
     login: {
       title: 'Sign in to your account',
       noAccount: 'Don\'t have an account yet?',

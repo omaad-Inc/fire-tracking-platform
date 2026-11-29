@@ -952,6 +952,6 @@ export class SecuritySettings implements OnInit {
 
     // ── Logout ─────────────────────────────────────────────────────────
     logout() {
-        this.authService.logout();
+        this.authService.logoutInteractive();
     }
 }

@@ -2404,6 +2404,11 @@ export const FR = {
     transfer: 'Transfert',
   },
   auth: {
+    logoutConfirm: {
+      title: 'Se déconnecter d\'Omaad ?',
+      message: 'Vous devrez vous reconnecter sur ce navigateur. Les notifications de ce navigateur seront désactivées.',
+      confirm: 'Se déconnecter',
+    },
     login: {
       title: 'Connectez-vous à votre compte',
       noAccount: 'Pas encore de compte ?',
