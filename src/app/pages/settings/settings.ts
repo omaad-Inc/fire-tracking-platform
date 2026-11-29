@@ -453,7 +453,7 @@ export class Settings implements OnInit, OnDestroy {
     }
 
     logout() {
-        this.authService.logout();
+        this.authService.logoutInteractive();
     }
 
     t(key: string, params?: Record<string, string | number>): string {

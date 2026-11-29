@@ -183,7 +183,7 @@ export class AppSidebar {
     }
 
     logout() {
-        this.authService.logout();
+        this.authService.logoutInteractive();
     }
 
     t(key: string) {

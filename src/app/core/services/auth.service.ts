@@ -1,11 +1,14 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpContext } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { SwPush } from '@angular/service-worker';
 import { SKIP_AUTH } from '../interceptors/http-context.tokens';
 import { Observable, tap, catchError, throwError, of, map, finalize, shareReplay } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { TokenService, User } from './token.service';
 import { CACHE_RESET } from './cache-reset.token';
+import { FeedbackService } from '../ui/feedback.service';
+import { I18nService } from '../../i18n/i18n.service';
 
 export interface LoginRequest {
     email: string;
@@ -69,6 +72,21 @@ export class AuthService {
     private tokenService = inject(TokenService);
     private router = inject(Router);
     private cacheReset = inject(CACHE_RESET);
+    private feedback = inject(FeedbackService);
+    private i18n = inject(I18nService);
+    // Optional: absent in unit tests and in builds without the service worker.
+    private swPush = inject(SwPush, { optional: true });
+    /** This browser's live web-push subscription, cached so logout can drop it
+     *  synchronously (the SwPush observable is async, and the bearer the
+     *  server-side delete needs is gone right after). */
+    private pushSub: PushSubscription | null = null;
+
+    constructor() {
+        this.swPush?.subscription.subscribe({
+            next: sub => { this.pushSub = sub; },
+            error: () => { /* no service worker: nothing to drop */ },
+        });
+    }
 
     private apiUrl = environment.apiUrl;
 
@@ -388,6 +406,7 @@ export class AuthService {
      */
     logout(): void {
         if (this.tokenService.getToken()) {
+            this.dropPushSubscription();
             this.http.post(`${this.apiUrl}/auth/logout`, {})
                 .pipe(catchError(() => of(null)))
                 .subscribe();
@@ -396,6 +415,41 @@ export class AuthService {
         this.tokenService.clear();
         const currentLang = this.router.url.match(/^\/(fr|en)/)?.[1] || 'fr';
         this.router.navigate([`/${currentLang}/auth/login`]);
+    }
+
+    /**
+     * The interactive sign-out behind every "Se déconnecter" button: the one
+     * confirm surface (Revolut's "Log out from Revolut?" sheet) and then
+     * {@link logout}. Forced sign-outs (a dead session, five PIN misses)
+     * call {@link logout} directly and never ask. Resolves to whether the
+     * user confirmed.
+     */
+    async logoutInteractive(): Promise<boolean> {
+        const ok = await this.feedback.confirm({
+            title: this.i18n.t('auth.logoutConfirm.title'),
+            message: this.i18n.t('auth.logoutConfirm.message'),
+            confirmLabel: this.i18n.t('auth.logoutConfirm.confirm'),
+            icon: 'pi-sign-out',
+            destructive: false,
+        });
+        if (ok) this.logout();
+        return ok;
+    }
+
+    /**
+     * A shared laptop kept receiving the previous user's pushes after logout:
+     * the browser subscription outlived the session. Drop it on both sides,
+     * server first while the bearer is still there (fire-and-forget, the
+     * sender also prunes dead endpoints), then the browser's own.
+     */
+    private dropPushSubscription(): void {
+        const sub = this.pushSub;
+        if (!sub) return;
+        this.pushSub = null;
+        this.http.post(`${this.apiUrl}/notifications/push-subscription/delete`, { endpoint: sub.endpoint })
+            .pipe(catchError(() => of(null)))
+            .subscribe();
+        this.swPush?.unsubscribe().catch(() => undefined);
     }
 
     /**

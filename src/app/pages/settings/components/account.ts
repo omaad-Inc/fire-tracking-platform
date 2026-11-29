@@ -357,7 +357,7 @@ export class AccountSettings implements OnInit {
     }
 
     logout(): void {
-        this.authService.logout();
+        this.authService.logoutInteractive();
     }
 
     confirmDeleteAccount(): void {
