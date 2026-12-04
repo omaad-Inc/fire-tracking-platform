@@ -45,6 +45,8 @@
 /en/blog/fcp-vs-actions-directes
 /fr/blog/gestion-mandat-vs-libre
 /en/blog/gestion-mandat-vs-libre
+/fr/blog/indices-brvm
+/en/blog/indices-brvm
 /fr/blog/brvm-securisee-mythe
 /en/blog/brvm-securisee-mythe
 /fr/fire-africa/guides

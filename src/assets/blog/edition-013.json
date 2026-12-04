@@ -9,9 +9,11 @@
     "BRVM Composite",
     "BRVM Prestige",
     "benchmark",
-    "BRVM"
+    "BRVM",
+    "30 ans BRVM",
+    "novembre 2026"
   ],
-  "readingMinutes": 6,
+  "readingMinutes": 7,
   "blocks": [
     {
       "kind": "section",
@@ -19,52 +21,60 @@
     },
     {
       "kind": "h2",
-      "text": "Les indices ne sont pas juste des chiffres qui montent et qui descendent. Ce sont des boussoles."
+      "text": "-14,7 % en novembre, +35,6 % depuis janvier : les deux chiffres sont vrais. Seul un indice t'apprend à les lire."
     },
     {
       "kind": "paragraph",
-      "text": "Quand on parle de la BRVM dans les médias, on entend souvent « le BRVM Composite a pris 2 % cette semaine » ou « le BRVM 30 est en baisse depuis janvier ». Pour beaucoup d'investisseurs débutants, ces chiffres restent abstraits. Pourtant, comprendre les indices, c'est comprendre le marché."
+      "text": "Si tu as regardé ton compte-titres ces dernières semaines, tu as vu rouge. Entre la clôture du 30 octobre et celle du 30 novembre, le **BRVM Composite** est passé de 534,71 à 456,03 points : **-14,7 % en un mois**. Le BRVM 30 a fait -14,8 %, le BRVM Prestige -13,0 % (calcul FIRE Africa sur les clôtures officielles de la BRVM)."
     },
     {
       "kind": "paragraph",
-      "text": "Un indice boursier, c'est un panier théorique d'actions dont on suit la performance agrégée. C'est un thermomètre du marché : **il ne s'achète pas directement**, mais il te dit si le marché va bien ou non. La BRVM en propose trois principaux, et chacun raconte une histoire différente."
+      "text": "Le 15 novembre, dans « La BRVM plus sécurisée que l'immo et Wall Street : vraiment ? (https://omaad.africa/fr/blog/brvm-securisee-mythe/) », on t'écrivait que sur les grandes valeurs de la BRVM, ton capital peut baisser de 10 à 20 % en un an. Novembre l'a fait en un mois. Ce n'est pas une anomalie, c'est la bourse."
     },
     {
       "kind": "paragraph",
-      "text": "**Le BRVM Composite.** C'est l'indice le plus large. Il inclut l'ensemble des 47 titres cotés (https://www.brvm.org/fr/indices) sur la bourse régionale. C'est le meilleur indicateur de la santé globale du marché ouest-africain. Son inconvénient : il est dilué par des petites valeurs très peu liquides, dont certaines n'échangent que quelques dizaines de titres par semaine."
+      "text": "Maintenant, recule d'un pas. Au 1er décembre, ce même Composite affiche encore **+35,57 % depuis le 1er janvier 2026**, et le BRVM 30 +36,59 % (source : BRVM, bulletin officiel de la cote du 01/12/2026 (https://www.brvm.org/sites/default/files/boc_20261201_2.pdf)). Les deux chiffres sont vrais. Ce qui change, c'est la fenêtre que tu regardes. Et pour choisir la bonne fenêtre, il te faut un repère : un indice."
     },
     {
       "kind": "paragraph",
-      "text": "**Le BRVM 30.** Créé pour répondre au problème de liquidité du Composite. Il regroupe les 30 valeurs les plus actives en volume et en fréquence de cotation. C'est l'indice de référence pour la partie réellement négociable du marché, celui que les institutionnels regardent."
+      "text": "Un indice boursier, c'est un panier d'actions dont on suit la valeur d'ensemble. C'est un thermomètre : **il ne s'achète pas**, mais il te dit comment va le marché. Depuis la réforme du 2 janvier 2023, la BRVM en publie plusieurs. Trois comptent pour toi."
     },
     {
       "kind": "paragraph",
-      "text": "**Le BRVM Prestige.** Le plus sélectif. Il retient les titres sur des critères fondamentaux : capitalisation, rendement du dividende, PER, gouvernance (source : BRVM, note méthodologique (https://www.brvm.org/fr/indices)). Si le BRVM 30 dit « les valeurs les plus échangées », le Prestige dit « les entreprises les mieux gérées »."
+      "text": "**Le BRVM Composite.** Le plus large : il contient les **48 sociétés cotées** à la BRVM. C'est la photo complète du marché, petites valeurs peu échangées comprises. C'est un indice de prix : il ne compte pas les dividendes. Pour les intégrer, la BRVM publie depuis 2025 un **Composite Total Return** : +41,88 % depuis janvier au 1er décembre, contre +35,57 % pour le Composite classique. L'écart, ce sont les dividendes réinvestis."
     },
     {
       "kind": "paragraph",
-      "text": "**Pourquoi c'est crucial pour toi :**"
+      "text": "**Le BRVM 30.** Les 30 valeurs les plus échangées sur un trimestre, liste revue chaque trimestre. Il a remplacé l'ancien BRVM 10 en janvier 2023 (source : communiqué BRVM (https://www.brvm.org/fr/mediacentre/actualites/communique-la-brvm-reorganise-ses-compartiments-et-demarre-lannee-avec-de)). C'est le repère de la partie du marché où tu peux réellement acheter et vendre sans attendre des jours une contrepartie."
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Le BRVM Prestige.** Il regroupe les sociétés du compartiment Prestige, 12 aujourd'hui. Pour y entrer, il faut notamment au moins 10 ans d'activité, une capitalisation d'au moins 50 milliards FCFA, au moins 20 % du capital entre les mains du public et une information financière régulière (source : communiqué BRVM (https://www.brvm.org/fr/mediacentre/actualites/communique-la-brvm-reorganise-ses-compartiments-et-demarre-lannee-avec-de)). Attention à une idée reçue : ce n'est pas un palmarès des « meilleures » entreprises ni des plus gros dividendes. Ce sont des critères de taille, d'ancienneté et de transparence."
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Pourquoi c'est utile pour toi :**"
     },
     {
       "kind": "list",
       "items": [
-        "**Benchmark personnel.** Si ton portefeuille fait +5 % cette année et que le BRVM 30 fait +12 %, tu sous-performes le marché. Sans benchmark, tu navigues à l'aveugle : tu ne sais jamais si tes choix créent de la valeur par rapport au marché dans son ensemble.",
-        "**Lecture macro.** Quand le BRVM 30 monte mais que le Composite stagne, les grandes valeurs performent et les petites souffrent : un signe de concentration. Quand le Prestige surperforme le BRVM 30, la qualité est récompensée.",
-        "**Filtre de sélection.** Puisqu'il n'existe pas encore de fonds indiciel type ETF à la BRVM, les indices t'aident à choisir dans quel univers piocher : liquidité (composantes du BRVM 30) ou qualité fondamentale (Prestige). L'indice n'est pas un produit à acheter, c'est un **filtre pour mieux choisir**.",
-        "**Évaluation de ton FCP.** Compare la performance annuelle de ton fonds à celle du Composite ou du BRVM 30. Un FCP qui fait +3 % quand le BRVM 30 fait +10 % ne mérite probablement pas ses 2,5 % de frais courants."
+        "**Ton benchmark.** Si ton portefeuille fait +20 % depuis janvier, tu es content. Mais sur la même période, le BRVM 30 fait +36,6 %. Ce n'est pas une catastrophe, c'est une information : sur cette période, un panier large aurait fait mieux que tes choix. Sans indice, tu ne le saurais jamais.",
+        "**La lecture du marché.** Cette année, le BRVM Prestige (+22,3 %) a nettement moins monté que le BRVM Principal (+49,3 %), l'indice des autres sociétés de la cote (bulletin BRVM du 01/12/2026 (https://www.brvm.org/sites/default/files/boc_20261201_2.pdf)). Traduction : la hausse de 2026 n'a pas surtout été portée par les plus grandes et plus anciennes sociétés. C'est le genre de chose que seuls les indices te montrent.",
+        "**Le recul quand ça baisse.** Si ton portefeuille a perdu 15 % en novembre, regarde l'indice avant de paniquer. Si le marché a fait pareil, ce ne sont pas tes choix qui sont en cause, c'est le marché. Si tu as perdu 30 % quand l'indice perd 15 %, là, il y a une vraie question à te poser sur la concentration de ton portefeuille.",
+        "**L'évaluation de ton FCP.** Compare la performance de ton fonds à celle du Composite sur la même période. Un fonds qui prélève autour de 2,5 % de frais par an doit justifier ces frais face à un marché que tu peux suivre gratuitement."
       ]
     },
     {
       "kind": "paragraph",
-      "text": "**Historiquement,** le BRVM Composite a délivré environ 6 à 8 % par an dividendes inclus sur 2015-2025, avec une volatilité inférieure aux marchés développés (source : BRVM, statistiques annuelles (https://www.brvm.org/fr/statistiques)). Pour un investisseur en zone FCFA, c'est un rendement réel positif après inflation (cible BCEAO 1 à 3 % par an, source : BCEAO (https://www.bceao.int))."
+      "text": "**Sur le long terme,** l'ordre de grandeur à garder en tête reste 6 à 8 % par an dividendes inclus pour la BRVM sur 2015-2025. 2025 a été une très bonne année (+25,26 % pour le Composite, source : AllAfrica (https://fr.allafrica.com/stories/202601050186.html)), 2026 aussi jusqu'ici. Ces années-là tirent la moyenne vers le haut : ce ne sont pas des rendements à projeter."
     },
     {
       "kind": "paragraph",
-      "text": "**Ce qui manque à la BRVM :** à la différence des marchés occidentaux, il n'existe pas aujourd'hui de fonds indiciels passifs (ETF) qui répliquent ces indices à bas coût. Tu ne peux pas « acheter le BRVM 30 » en un clic. Le jour où ce sera possible, ce sera un tournant pour la démocratisation de l'investissement en Afrique de l'Ouest. En attendant, les indices restent ton meilleur outil d'analyse, pas un véhicule d'investissement."
+      "text": "**Ce qui manque encore :** tu ne peux pas « acheter le BRVM 30 » en un clic. Aucun fonds indiciel coté (ETF) ne réplique aujourd'hui un indice BRVM. La direction de la BRVM a annoncé en avril 2026 le lancement prochain d'ETF, sans date (source : Forbes Afrique (https://forbesafrique.com/?p=41497)). En attendant, l'indice reste un outil de lecture, pas un produit."
     },
     {
       "kind": "paragraph",
-      "text": "Les indices ne sont pas réservés aux analystes en costume. Ce sont tes outils de navigation. Apprends à les lire, et tu sauras exactement où tu en es."
+      "text": "Un mois rouge, c'est une émotion. Un indice, c'est un repère. Apprends à lire le second, et le premier te fera beaucoup moins peur."
     },
     {
       "kind": "section",
@@ -72,11 +82,11 @@
     },
     {
       "kind": "video",
-      "title": "10 000 FCFA par mois à la BRVM : est-ce que ça vaut vraiment le coup ?",
-      "episode": "Ép. 06",
-      "url": "https://youtu.be/AHIX77Ls4cI",
-      "videoId": "AHIX77Ls4cI",
-      "text": "La simulation la plus demandée de la chaîne, construite sur l'historique du BRVM Composite 2015-2025 : ce que devient le plus petit versement possible sur 10, 15 et 20 ans, hypothèses affichées à l'écran."
+      "title": "Voici comment j'investis 75 000 FCFA chaque mois à la BRVM",
+      "episode": "Ép. 04",
+      "url": "https://youtu.be/-eDsldbv3SE",
+      "videoId": "-eDsldbv3SE",
+      "text": "Ma méthode d'investissement régulier, chiffres à l'écran. Un mois comme novembre, c'est précisément là que la régularité travaille pour toi : à montant égal, tu achètes plus de titres quand les cours baissent. C'est mon parcours, pas une recommandation."
     },
     {
       "kind": "section",
@@ -84,13 +94,13 @@
     },
     {
       "kind": "paragraph",
-      "text": "Le tableau de bord **Omaad** va intégrer un **suivi des trois indices BRVM**, Composite, BRVM 30 et Prestige, directement à côté de ton portefeuille, avec la date de clôture affichée derrière chaque valeur (aucun faux temps réel). L'idée : tu vois en un coup d'œil comment tes actions se comportent par rapport au marché, sans aller chercher l'info sur trois sites différents. On travaille aussi sur des alertes du type « ton portefeuille a sous-performé le BRVM 30 de 3 % ce mois-ci ». Transparence totale sur la valeur réelle de tes choix d'investissement."
+      "text": "Plus besoin d'aller sur trois sites pour suivre ces indices. Dès l'accueil de **Omaad**, la carte **Indices BRVM** t'affiche le Composite, le BRVM 30 et le Prestige avec leur variation et la **date de la clôture** (aucun faux temps réel). Un clic t'emmène dans l'espace **Marchés** : l'historique de chaque indice et les cours des 48 sociétés cotées. Et si tu as enregistré tes actions BRVM, ton portefeuille est revalorisé chaque soir sur les cours de clôture, pour que tu compares tes chiffres et ceux du marché sur la même base."
     },
     {
       "kind": "ctas",
       "items": [
         {
-          "label": "Créer mon compte Omaad",
+          "label": "Voir les indices dans Omaad",
           "url": "https://omaad.africa"
         }
       ]
@@ -101,9 +111,18 @@
     },
     {
       "kind": "stat",
-      "value": "47",
-      "label": "Titres cotés à la BRVM, la bourse commune de 8 pays de l'UEMOA.",
-      "source": "BRVM, statistiques du marché (https://www.brvm.org/fr/cours-actions/0), 2026"
+      "value": "48",
+      "label": "Sociétés cotées à la BRVM au 1er décembre 2026, la bourse commune des 8 pays de l'UEMOA.",
+      "source": "BRVM, bulletin officiel de la cote du 01/12/2026 (https://www.brvm.org/sites/default/files/boc_20261201_2.pdf)",
+      "text": "Il y en avait 47 à la mi-2026."
+    },
+    {
+      "kind": "section",
+      "text": "📅 À NOTER : LA BRVM A 30 ANS"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Le 18 décembre 1996, à Cotonou, était créée la BRVM, la bourse commune des huit pays de l'UEMOA. Les premières cotations ont suivi le 16 septembre 1998. Le **18 décembre 2026, la BRVM célèbre ses 30 ans à Abidjan** (sources : BRVM, historique (https://www.brvm.org/fr/historique) ; Le Jecos (https://www.lejecos.com/BRVM-30-ans-d-existence-et-de-nouveaux-defis-pour-accelerer-l-integration-financiere-africaine_a31824.html)). Trente ans, c'est assez d'historique pour juger un marché sur ses indices plutôt que sur ses anecdotes. On y reviendra."
     },
     {
       "kind": "section",
@@ -114,7 +133,7 @@
       "emoji": "📖",
       "title": "A Random Walk Down Wall Street",
       "meta": "Burton G. Malkiel",
-      "text": "Malkiel a posé les bases intellectuelles de l'investissement indiciel. Son chapitre sur la construction d'indices explique pourquoi un indice bien construit bat la majorité des gestionnaires actifs, un argument qui devrait pousser le marché UEMOA à créer des ETF un jour. En attendant, le livre t'apprend à utiliser les indices comme boussole, même quand tu investis en direct.",
+      "text": "Le livre qui a posé les bases de l'investissement indiciel. Malkiel y défend l'idée qu'un panier large et peu coûteux fait mieux, sur la durée, que la plupart des gérants qui essaient de battre le marché. À la BRVM, ce panier ne s'achète pas encore, mais la leçon s'applique déjà : mesure-toi à l'indice avant de te féliciter ou de t'inquiéter.",
       "url": null
     },
     {
@@ -123,7 +142,7 @@
     },
     {
       "kind": "callout",
-      "text": "Note aujourd'hui la valeur du BRVM Composite et du BRVM 30 (brvm.org/fr/indices) à côté de la valeur de ton portefeuille. Dans un an, même jour, refais la ligne. Tu auras ton premier vrai benchmark."
+      "text": "Ce week-end, note trois chiffres sur une même ligne : la valeur de ton portefeuille BRVM, le BRVM Composite et le BRVM 30 à la dernière clôture (brvm.org/fr/indices, ou directement sur l'accueil de Omaad). Refais la même ligne le 1er de chaque mois. Dans un an, tu sauras si tes choix battent le marché, et tu ne liras plus jamais un mois rouge sans repère."
     },
     {
       "kind": "section",
@@ -158,9 +177,9 @@
     {
       "kind": "summary",
       "items": [
-        "The BRVM has three main indices: the Composite (all 47 listed stocks, full market health), the BRVM 30 (the 30 most actively traded stocks, the institutional benchmark), and the Prestige (quality-screened on fundamentals and governance). None can be bought directly: there are no index funds or ETFs on the BRVM yet.",
-        "Indices serve as essential tools: personal benchmark (are your picks beating the market?), macro reading (blue chips vs small caps divergence signals concentration), selection filter (BRVM 30 for liquidity, Prestige for quality), and fund evaluation (is your FCP worth its ongoing charges?).",
-        "The BRVM Composite delivered roughly 6-8% a year including dividends over 2015-2025. Until ETFs arrive, indices are your best analytical tool, not an investment vehicle. Omaad is adding the three indices next to your portfolio; join the WhatsApp channel and Facebook page for sourced, hype-free updates."
+        "In November 2026 the BRVM Composite fell 14.7% (534.71 to 456.03), the BRVM 30 14.8% and the Prestige 13.0%. Yet as of 1 December the Composite was still up 35.57% year to date and the BRVM 30 up 36.59% (official BRVM bulletin). Both numbers are true: only an index tells you which window matters.",
+        "The three indices that matter: the Composite (all 48 listed companies, a price index; a Total Return version including dividends is up 41.88% YTD), the BRVM 30 (the 30 most traded stocks, reviewed quarterly, replaced the BRVM 10 in 2023) and the Prestige (12 companies meeting size, age, free-float and disclosure criteria, not a ranking of the best companies). Use them as your benchmark, to read the market, to keep perspective in a red month and to judge your fund's fees.",
+        "No ETF tracks a BRVM index yet (announced in April 2026, no date). The BRVM turns 30 on 18 December 2026 in Abidjan. Omaad already shows the three indices on its home screen, with the closing date."
       ]
     }
   ]
