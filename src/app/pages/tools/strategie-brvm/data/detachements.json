@@ -1,6 +1,6 @@
 {
   "source": "https://www.brvm.org/fr/esv/paiement-de-dividendes",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-16",
   "entries": [
     {
       "emetteur": "BOLLORE TRANSPORT & LOGISTICS",
@@ -441,28 +441,6 @@
       "ticker": "FTSC",
       "nom": "Filtisac CI",
       "secteur": "Industrie"
-    },
-    {
-      "emetteur": "SMB",
-      "exercice": 2024,
-      "date_paiement": "2025-09-15",
-      "date_ex_dividende": "2025-09-11",
-      "montant_net_fcfa": null,
-      "avis_url": "https://www.brvm.org/sites/default/files/20250827_-_avis_ndeg211_brvmdg_-_paiement_de_dividendes_exercice_2024_-_smb_ci.pdf",
-      "ticker": "SMBC",
-      "nom": "SMB CI",
-      "secteur": "Industrie"
-    },
-    {
-      "emetteur": "BIIC",
-      "exercice": 2024,
-      "date_paiement": "2025-09-15",
-      "date_ex_dividende": "2025-09-11",
-      "montant_net_fcfa": 254.6,
-      "avis_url": "https://www.brvm.org/sites/default/files/20250828_-_avis_ndeg212_brvmdg_-_paiement_de_dividendes_exo_2024_-_biic_bn.pdf",
-      "ticker": "BIIC",
-      "nom": "BIIC",
-      "secteur": "Banque"
     }
   ]
 }
