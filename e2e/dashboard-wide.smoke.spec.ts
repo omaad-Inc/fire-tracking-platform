@@ -60,20 +60,20 @@ test.describe('home composition', () => {
                 const hero = await box(page, 'home-hero');
                 const situation = await box(page, 'home-situation');
                 const month = await box(page, 'home-month');
-                const debts = await box(page, 'home-debts');
+                const upcoming = await box(page, 'home-upcoming');
 
                 if (width >= 1200) {
                     expect(situation.x, `${name}: situation is in the rail, right of the hero`).toBeGreaterThan(hero.x + hero.width - 1);
                     expect(Math.abs(situation.y - hero.y), `${name}: rail starts level with the hero`).toBeLessThan(4);
                     expect(month.x + month.width, `${name}: month stays in the main column`).toBeLessThan(situation.x);
-                    expect(debts.x, `${name}: debts sit in the rail`).toBeGreaterThan(hero.x + hero.width - 1);
-                    expect(debts.y, `${name}: debts stack under the situation band in the rail`).toBeGreaterThan(situation.y + situation.height - 1);
+                    expect(upcoming.x, `${name}: upcoming sits in the rail`).toBeGreaterThan(hero.x + hero.width - 1);
+                    expect(upcoming.y, `${name}: upcoming stacks under the situation band in the rail`).toBeGreaterThan(situation.y + situation.height - 1);
                     expect(month.y, `${name}: month follows the hero and markets in the main column, no dead air`)
                         .toBeLessThan(hero.y + hero.height + 400);
                 } else {
                     expect(situation.y, `${name}: situation stacks under the hero`).toBeGreaterThan(hero.y + hero.height - 1);
                     expect(month.y, `${name}: month stacks under situation`).toBeGreaterThan(situation.y + situation.height - 1);
-                    expect(debts.y, `${name}: debts stack under month`).toBeGreaterThan(month.y + month.height - 1);
+                    expect(upcoming.y, `${name}: upcoming stacks under month`).toBeGreaterThan(month.y + month.height - 1);
                     expect(Math.abs(situation.x - hero.x), `${name}: one column`).toBeLessThan(2);
                 }
             } catch (e) {

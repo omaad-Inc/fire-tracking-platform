@@ -7,21 +7,23 @@ import { I18nService } from '../../../i18n/i18n.service';
 import { NavService } from '../../../core/services/nav.service';
 import { FeatureFlagsService } from '../../../core/services/feature-flags.service';
 import { CurrencyService } from '../../../core/services/currency.service';
-import { DashboardService, DashboardStats, FIREProgress, ChartDataPoint } from '../../service/dashboard.service';
+import { DashboardService, DashboardStats, FIREProgress } from '../../service/dashboard.service';
 import { CoachingService } from '../../service/coaching.service';
 import { AssetsStateService } from '../../service/assets-state.service';
 import { AppAmountComponent } from '../../../core/components/app-amount.component';
 import { LoadErrorComponent } from '../../../core/components/load-error.component';
 import { SkeletonCardComponent } from '../../../core/components/skeleton-card.component';
+import { WealthHeadlineComponent } from '../../patrimoine/components/wealth-headline';
 
 /**
  * S5-1 "Am I okay?" hero. The deliberate above-the-fold answer that replaces the
- * flat KPI-card row: net worth as the ONE dominant number (with a trend pill +
- * sparkline), a compact this-month cash-flow + savings-rate strip beneath, the
- * single top alert as the one nudge, and FIRE % as a quiet secondary indicator.
+ * flat KPI-card row: the shared wealth headline as the ONE dominant number
+ * (measure, variation over the chosen period, sparkline; see WealthHeadline), a
+ * compact this-month cash-flow + savings-rate strip beneath, the single top
+ * alert as the one nudge, and FIRE % as a quiet secondary indicator.
  *
- * Data reuses the cached DashboardService summary (net worth, flux, FIRE) and its
- * FX-correct worth-progression series for the sparkline; the nudge reuses
+ * Data reuses the cached DashboardService summary (flux, FIRE); the headline
+ * reads the same summary through WealthViewService; the nudge reuses
  * /insights/alerts. Trust-preserving: on a cold load failure we show an explicit
  * error+retry, never a fake "0" net worth.
  */
@@ -29,7 +31,7 @@ import { SkeletonCardComponent } from '../../../core/components/skeleton-card.co
     selector: 'app-home-hero',
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [CommonModule, RouterModule, AppAmountComponent, LoadErrorComponent, SkeletonCardComponent],
+    imports: [CommonModule, RouterModule, AppAmountComponent, LoadErrorComponent, SkeletonCardComponent, WealthHeadlineComponent],
     template: `
         @if (loading()) {
             <div class="mb-4"><app-skeleton-card [count]="1" /></div>
@@ -38,62 +40,32 @@ import { SkeletonCardComponent } from '../../../core/components/skeleton-card.co
                 <app-load-error [title]="t('dashboard.stats.errorTitle')" [body]="t('dashboard.stats.errorBody')" (retry)="retry()" />
             </div>
         } @else {
-            <section class="omaad-fade-in relative overflow-hidden bg-surface-0 dark:bg-surface-900 rounded-2xl border border-surface-200 dark:border-surface-800 p-5 md:p-6 mb-4"
+            <section class="omaad-fade-in relative bg-surface-0 dark:bg-surface-900 rounded-2xl border border-surface-200 dark:border-surface-800 p-5 md:p-6 mb-4"
                      [attr.aria-label]="t('dashboard.pageTitle')">
 
+                <!-- The section does not clip (the headline's menus open over its
+                     edge); the sheen is rounded to the card instead. -->
                 <!-- Dark-only hero sheen: one restrained radial glow, hero surfaces only (B8) -->
-                <div class="absolute inset-0 pointer-events-none hidden dark:block" aria-hidden="true"
+                <div class="absolute inset-0 rounded-2xl pointer-events-none hidden dark:block" aria-hidden="true"
                      style="background:
                         radial-gradient(90% 120% at 85% -20%, rgba(216,163,105,0.07) 0%, transparent 60%),
                         radial-gradient(70% 100% at 0% 100%, rgba(91,132,196,0.05) 0%, transparent 55%)"></div>
 
-                <!-- Hero: net worth as the one dominant number + trend + sparkline -->
-                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="block text-surface-500 dark:text-surface-400 text-sm font-medium">{{ t('dashboard.kpi.netWorth') }}</span>
-                            @if (flags.aiChat()) {
-                                <button type="button" (click)="askAi()"
-                                        class="omaad-press inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full
-                                               text-brand-700 dark:text-ochre-400 hover:bg-brand-50 dark:hover:bg-ochre-400/10 transition-colors"
-                                        [attr.aria-label]="t('assistant.askAi.button')">
-                                    <i class="pi pi-sparkles" style="font-size: 10px" aria-hidden="true"></i>
-                                    {{ t('assistant.askAi.button') }}
-                                </button>
-                            }
-                        </div>
-                        <div class="font-bold text-4xl md:text-5xl leading-none tracking-tight"
-                             [ngClass]="realNetWorth() >= 0 ? 'text-surface-900 dark:text-surface-0' : 'text-negative'">
-                            <app-amount [value]="absNetWorth()" [prefix]="realNetWorth() < 0 ? '−' : ''" [animate]="!reducedMotion" [hero]="true" />
-                        </div>
-                        <div class="flex items-center gap-2 mt-2">
-                            @if (trendPct() === 0) {
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-500/10 text-surface-500 text-sm font-semibold">=</span>
-                            } @else if (trendPct() > 0) {
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-positive/10 text-positive text-sm font-semibold">
-                                    <i class="pi pi-arrow-up text-xs mr-1"></i>+{{ trendPct() | number:'1.1-1' }}%
-                                </span>
-                            } @else {
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-negative/10 text-negative text-sm font-semibold">
-                                    <i class="pi pi-arrow-down text-xs mr-1"></i>{{ trendPct() | number:'1.1-1' }}%
-                                </span>
-                            }
-                            <span class="text-surface-500 dark:text-surface-400 text-sm">{{ t('dashboard.kpi.sinceLastMonth') }}</span>
-                        </div>
-                    </div>
-
-                    <!-- Sparkline: single-series net-worth trajectory, colored by trend. Decorative
-                         reinforcement of the pill above (which carries the arrow + label), so identity
-                         is never color-alone. Static (no draw animation) for reduced-motion safety. -->
-                    @if (spark(); as sp) {
-                        <svg class="w-full md:w-60 h-16 shrink-0 self-end" [attr.viewBox]="'0 0 ' + sp.W + ' ' + sp.H"
-                             preserveAspectRatio="none" aria-hidden="true"
-                             [ngClass]="trendPct() < 0 ? 'text-negative' : trendPct() > 0 ? 'text-positive' : 'text-surface-400'">
-                            <polygon [attr.points]="sp.area" fill="currentColor" class="opacity-[0.12]" />
-                            <polyline [attr.points]="sp.line" fill="none" stroke="currentColor" stroke-width="2.25"
-                                      stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
-                        </svg>
-                    }
+                <!-- The wealth headline, shared with the Patrimoine page (same
+                     measure, same period, same variation): the amount opens
+                     Patrimoine, the label and the period are menus. -->
+                <div class="relative">
+                    <app-wealth-headline [condensed]="true" [openLink]="link('pages', 'patrimoine')">
+                        @if (flags.aiChat()) {
+                            <button labelExtra type="button" (click)="askAi()"
+                                    class="omaad-press inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full
+                                           text-brand-700 dark:text-ochre-400 hover:bg-brand-50 dark:hover:bg-ochre-400/10 transition-colors"
+                                    [attr.aria-label]="t('assistant.askAi.button')">
+                                <i class="pi pi-sparkles" style="font-size: 10px" aria-hidden="true"></i>
+                                {{ t('assistant.askAi.button') }}
+                            </button>
+                        }
+                    </app-wealth-headline>
                 </div>
 
                 <!-- This-month cash-flow + savings-rate strip.
@@ -210,7 +182,6 @@ export class HomeHero implements OnInit, OnDestroy {
     loadError = signal(false);
     stats = signal<DashboardStats | null>(null);
     fireProgress = signal<FIREProgress | null>(null);
-    series = signal<ChartDataPoint[]>([]);
 
     constructor() {
         // Track the LIVE resource signals, not only loadAll()'s one-shot values:
@@ -225,26 +196,7 @@ export class HomeHero implements OnInit, OnDestroy {
             this.loading.set(false);
             this.loadError.set(false);
         });
-        effect(() => {
-            const series = this.dashboardService.worthProgressionData(12)();
-            if (series?.length) this.series.set(series);
-        });
     }
-
-    /** Respect the OS reduced-motion preference (disables the number count-up). */
-    readonly reducedMotion =
-        typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-            ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-            : false;
-
-    /** Real net worth = totalAssets − totalDebts (backend net_worth counts assets only). */
-    readonly realNetWorth = computed(() => {
-        const s = this.stats();
-        if (!s) return 0;
-        return (s.totalAssets ?? 0) - (s.totalDebts ?? 0);
-    });
-    readonly absNetWorth = computed(() => Math.abs(this.realNetWorth()));
-    readonly trendPct = computed(() => this.stats()?.netWorthChangePct ?? 0);
 
     readonly monthlyIncome = computed(() => this.stats()?.monthlyIncome ?? 0);
     readonly monthlyExpenses = computed(() => this.stats()?.monthlyExpenses ?? 0);
@@ -259,23 +211,6 @@ export class HomeHero implements OnInit, OnDestroy {
     readonly fireConfigured = computed(() => (this.fireProgress()?.targetAmount ?? 0) > 0);
     readonly firePct = computed(() => this.fireProgress()?.progressPct ?? 0);
     readonly fireBarPct = computed(() => Math.min(100, Math.max(0, this.firePct())));
-
-    /** SVG sparkline geometry from the (FX-correct) net-worth progression series. */
-    readonly spark = computed(() => {
-        const s = this.series();
-        if (!s || s.length < 2) return null;
-        const W = 192, H = 56, pad = 6;
-        const vals = s.map(p => p.value);
-        const min = Math.min(...vals);
-        const max = Math.max(...vals);
-        const span = max - min || 1;
-        const n = vals.length;
-        const x = (i: number) => (i / (n - 1)) * W;
-        const y = (v: number) => H - pad - ((v - min) / span) * (H - 2 * pad);
-        const line = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-        const area = `0,${H} ${line} ${W},${H}`;
-        return { line, area, W, H };
-    });
 
     async ngOnInit() {
         await this.loadAll();
@@ -294,14 +229,12 @@ export class HomeHero implements OnInit, OnDestroy {
     private async loadAll() {
         if (!this.stats()) this.loading.set(true);
         try {
-            const [stats, fire, series] = await Promise.all([
+            const [stats, fire] = await Promise.all([
                 this.dashboardService.getStats(),
                 this.dashboardService.getFIREMetrics(),
-                this.dashboardService.getWorthProgression(12),
             ]);
             this.stats.set(stats);
             this.fireProgress.set(fire);
-            this.series.set(series);
             this.loadError.set(false);
         } catch {
             // Never fabricate a "0" net worth on failure, show an explicit error with retry.

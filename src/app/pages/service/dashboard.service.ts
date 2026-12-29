@@ -37,6 +37,23 @@ export interface ChartDataPoint {
     value: number;
 }
 
+/**
+ * One dated point of the wealth history, with BOTH measures: the headline reads
+ * net worth or gross assets off the same rows, so switching the measure costs
+ * no request. `estimated` marks a point rebuilt server-side because no snapshot
+ * was persisted that day (see WorthProgression).
+ */
+export interface WealthHistoryPoint {
+    /** 'YYYY-MM-DD' */
+    date: string;
+    assets: number;
+    net: number;
+    estimated: boolean;
+}
+
+/** 'year' = the last 12 months day by day; 'max' = all history, one point a month. */
+export type WealthHistorySpan = 'year' | 'max';
+
 export interface AssetAllocation {
     category: string;
     value: number;
@@ -189,6 +206,35 @@ export class DashboardService {
         return r;
     }
 
+    /**
+     * The wealth history behind the shared headline (home + Patrimoine). Two
+     * resources at most: 'year' serves every window up to 12 months (sliced on
+     * the client, so changing the period redraws without a request), 'max' the
+     * whole history. A cold failure REJECTS (status 'error') rather than
+     * resolving to an empty list: "no history yet" and "could not load it" are
+     * different screens.
+     */
+    private wealthHistoryResources = new Map<WealthHistorySpan, CachedResource<WealthHistoryPoint[]>>();
+
+    wealthHistory(span: WealthHistorySpan): CachedResource<WealthHistoryPoint[]> {
+        let r = this.wealthHistoryResources.get(span);
+        if (!r) {
+            r = cachedResource<WealthHistoryPoint[]>(async () => {
+                const rows = await firstValueFrom(
+                    span === 'max' ? this.api.getWorthProgression(120, 'month') : this.api.getWorthProgression(12, 'day'),
+                );
+                return (rows ?? []).map(row => ({
+                    date: row.date.slice(0, 10),
+                    assets: row.total_assets,
+                    net: row.net_worth,
+                    estimated: row.estimated === true,
+                }));
+            }, { persistKey: `wealth_history_${span}` });
+            this.wealthHistoryResources.set(span, r);
+        }
+        return r;
+    }
+
     /** Live summary signal (updates when a background revalidation lands). */
     readonly summaryData = this.summaryResource.data;
 
@@ -196,6 +242,7 @@ export class DashboardService {
     invalidateCache(): void {
         this.summaryResource.invalidate();
         this.progressionResources.forEach(r => r.invalidate());
+        this.wealthHistoryResources.forEach(r => r.invalidate());
     }
 
     /** Clear all dashboard caches back to empty (logout, prevents cross-user bleed). */
@@ -203,6 +250,8 @@ export class DashboardService {
         this.summaryResource.reset();
         this.progressionResources.forEach(r => r.reset());
         this.progressionResources.clear();
+        // Reset but keep the objects: WealthViewService holds on to them.
+        this.wealthHistoryResources.forEach(r => r.reset());
         this._dashboardData.set(null);
     }
 
