@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { HomeHero } from './components/homehero';
 import { RecentTransactionsWidget } from './components/recenttransactionswidget';
 import { SavingsProgress } from './components/savingsprogresswidget';
-import { DebtsOverview } from './components/debtsoverviewwidget';
 import { UpcomingCommitmentsWidget } from './components/upcomingcommitmentswidget';
 import { WealthScoreDashboardWidget } from './components/wealthscorewidget';
 import { OnboardingComponent } from './components/onboarding';
@@ -21,7 +20,7 @@ import { I18nService } from '../../i18n/i18n.service';
     selector: 'app-dashboard',
     standalone: true,
     imports: [
-        CommonModule, HomeHero, SavingsProgress, DebtsOverview, UpcomingCommitmentsWidget,
+        CommonModule, HomeHero, SavingsProgress, UpcomingCommitmentsWidget,
         RecentTransactionsWidget, WealthScoreDashboardWidget, OnboardingComponent,
         MarketGlanceWidget, DiscoverWidget, SectionHeaderComponent
     ],
@@ -32,10 +31,10 @@ import { I18nService } from '../../i18n/i18n.service';
 
         <!-- P2-6: below xl the home is the single column it always was, in the
              historical order (hero, markets, onboarding, situation, month,
-             debts). From xl (1200px) it becomes two independent columns: a main
+             upcoming). From xl (1200px) it becomes two independent columns: a main
              column (8/12) with the hero, the markets card and this month's
              activity, and a rail (4/12) with the situation band (score over
-             savings) and the debts band. The two wrappers are display:contents
+             savings) and what is coming. The two wrappers are display:contents
              below xl, so their children are the flex column's items and the
              order-N classes keep the phone order; from xl they are real grid
              cells and each column flows on its own, which is what avoids dead
@@ -114,10 +113,10 @@ import { I18nService } from '../../i18n/i18n.service';
                 <app-upcoming-commitments />
             </section>
 
-            <!-- Band 3: debts (what you owe) -->
-            <section class="omaad-enter omaad-d3 mt-8 md:mt-10 order-6" data-testid="home-debts">
-                <app-debts-overview />
-            </section>
+            <!-- No debts band here (2026-12-29): the home hero's headline opens
+                 Patrimoine, whose Passifs card lists every debt with its total,
+                 and the instalments that are due stay in "A venir" above. A
+                 second debts list on the home repeated both. -->
         </div>
         }
         </div>

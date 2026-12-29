@@ -37,34 +37,39 @@ async function login(page: Page): Promise<void> {
     await expect(page).not.toHaveURL(/\/auth\/login/, { timeout: 30_000 });
 }
 
-/** The "Patrimoine Brut" card, its canvas, its skeleton and its active chip. */
-const card = (page: Page) => page.locator('app-patrimoine-progress');
-const canvas = (page: Page) => card(page).locator('canvas');
+/**
+ * The wealth hero of the Patrimoine page (2026-12-29: the shared net worth /
+ * gross assets headline over its curve replaced the "Patrimoine Brut" Chart.js
+ * card): the card, its curve, its skeleton and its active period pill.
+ */
+const card = (page: Page) => page.getByTestId('wealth-hero');
+const canvas = (page: Page) => card(page).locator('[data-testid=wealth-chart] svg');
 const skeleton = (page: Page) => card(page).locator('.animate-pulse');
-const activeChip = (page: Page) => card(page).locator('button.bg-brand-700, button.dark\\:bg-surface-700').first();
+const activeChip = (page: Page) => card(page).locator('[data-testid=wealth-range] button[aria-pressed=true]');
 
 test.describe('progression charts', () => {
-    test('Patrimoine Brut: 1M by default, no reload on revisit, snapshot on cold load', async ({ page }) => {
+    test('Patrimoine curve: 1M by default, no reload on revisit, snapshot on cold load', async ({ page }) => {
         await login(page);
 
         // ── First visit: warms the cache. ──
+        const daily: string[] = [];
+        page.on('request', (r) => { if (PROGRESSION.test(r.url()) && /granularity=day/.test(r.url())) daily.push(r.url()); });
         await page.goto('/fr/pages/patrimoine');
         await expect(canvas(page)).toBeVisible({ timeout: 30_000 });
         await expect(activeChip(page), 'default range must be 1M').toHaveText('1M');
 
-        // 1M is a ROLLING month drawn day by day: the x-axis must span two
-        // different days (a month ago and today), not a single monthly point.
-        // With one point the start and end labels collapse to the same month.
-        const xLabels = card(page).locator('.relative.h-6 span');
-        await expect(xLabels.first()).not.toHaveText('', { timeout: 15_000 });
-        const [xStart, xEnd] = await Promise.all([xLabels.nth(0).innerText(), xLabels.nth(2).innerText()]);
-        expect(xStart.trim(), 'a day-granularity start label reads like "3 août"').toMatch(/^\d{1,2} /);
-        expect(xStart.trim(), 'the window must span more than one day').not.toBe(xEnd.trim());
+        // 1M is a ROLLING month read from the DAILY history (one request serves
+        // every window up to a year). How many points it draws depends on the
+        // account: net worth leaves out days rebuilt without a snapshot, so the
+        // demo user can legitimately show two. Two is the floor for a curve.
+        expect(daily.length, 'the wealth history is asked for day by day').toBeGreaterThan(0);
+        const points = await canvas(page).locator('polyline').getAttribute('points');
+        expect((points ?? '').trim().split(/\s+/).length, 'a curve needs at least two points').toBeGreaterThanOrEqual(2);
 
         // ── SPA revisit: zero requests for THIS chart, skeleton never shown. ──
         // Leave via the sidebar first; the listener is armed only for the way
-        // back, otherwise it counts the dashboard's own first-load fetches (the
-        // hero sparkline asks for months=12) and blames them on this chart.
+        // back. The home hero reads the SAME history resource as this curve, so
+        // neither leg of the round trip may fetch it again.
         await page.locator('a[href="/fr"], a[href="/fr/"]').first().click();
         await expect(page).toHaveURL(/\/fr\/?$/, { timeout: 15_000 });
         await page.waitForTimeout(500);
@@ -72,7 +77,7 @@ test.describe('progression charts', () => {
         const requests: string[] = [];
         const onReq = (r: { url(): string }) => {
             const u = r.url();
-            if (PROGRESSION.test(u) && /months=1(&|$)/.test(u)) requests.push(u);
+            if (PROGRESSION.test(u) && /granularity=day/.test(u)) requests.push(u);
         };
         page.on('request', onReq);
         let skeletonSeen = false;
@@ -86,7 +91,7 @@ test.describe('progression charts', () => {
         clearInterval(watch);
         page.off('request', onReq);
 
-        expect(requests, `a warm revisit must not refetch the 1M progression, but fired:\n${requests.join('\n')}`).toEqual([]);
+        expect(requests, `a warm revisit must not refetch the wealth history, but fired:\n${requests.join('\n')}`).toEqual([]);
         expect(skeletonSeen, 'the skeleton must not cover an already-cached chart').toBe(false);
 
         // ── Cold reload: the chart must paint from the device snapshot BEFORE
