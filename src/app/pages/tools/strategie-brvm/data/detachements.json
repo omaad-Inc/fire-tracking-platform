@@ -1,6 +1,6 @@
 {
   "source": "https://www.brvm.org/fr/esv/paiement-de-dividendes",
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-31",
   "entries": [
     {
       "emetteur": "BOLLORE TRANSPORT & LOGISTICS",
@@ -408,39 +408,6 @@
       "ticker": "SHEC",
       "nom": "Vivo Energy CI",
       "secteur": "Distribution"
-    },
-    {
-      "emetteur": "TRACTAFRIC CI",
-      "exercice": 2024,
-      "date_paiement": "2025-09-30",
-      "date_ex_dividende": "2025-09-26",
-      "montant_net_fcfa": 207.0,
-      "avis_url": "https://www.brvm.org/sites/default/files/20250911_-_avis_ndeg223_brvmdg_-_paiement_de_dividendes_exo_2024_-_tractafric_motors_ci.pdf",
-      "ticker": "TMCI",
-      "nom": "Tractafric Motors CI",
-      "secteur": "Distribution"
-    },
-    {
-      "emetteur": "SODECI",
-      "exercice": 2024,
-      "date_paiement": "2025-09-30",
-      "date_ex_dividende": "2025-09-26",
-      "montant_net_fcfa": null,
-      "avis_url": "https://www.brvm.org/sites/default/files/20240821_-_avis_ndeg206_brvmdg_-_paiement_de_dividendes_exercice_2024_-_sode_ci.pdf",
-      "ticker": "SDCC",
-      "nom": "Sodeci",
-      "secteur": "Utilities"
-    },
-    {
-      "emetteur": "FILTISAC CI",
-      "exercice": 2024,
-      "date_paiement": "2025-09-30",
-      "date_ex_dividende": "2025-09-26",
-      "montant_net_fcfa": 1320.0,
-      "avis_url": "https://www.brvm.org/sites/default/files/20250916_-_avis_ndeg230_brvmdg_-_paiement_de_dividendes_exercice_2024_et_paiement_de_dividendes_exceptionnels_-_filtisac_ci_0.pdf",
-      "ticker": "FTSC",
-      "nom": "Filtisac CI",
-      "secteur": "Industrie"
     }
   ]
 }
