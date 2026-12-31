@@ -1,0 +1,463 @@
+{
+  "edition": "017",
+  "slug": "trophees-brvm-2026",
+  "title": "Les Trophées BRVM 2026 : le film de l'année, six trophées et ton bingo 2027",
+  "subtitle": "Édition #017 · FIRE Africa par Omaad",
+  "tags": [
+    "bilan 2026",
+    "BRVM Composite",
+    "Total Return",
+    "DCA",
+    "analyse avec l'IA",
+    "FCP",
+    "testeurs Android",
+    "BRVM"
+  ],
+  "readingMinutes": 14,
+  "blocks": [
+    {
+      "kind": "section",
+      "text": "ÉDITION SPÉCIALE · BILAN 2026"
+    },
+    {
+      "kind": "h2",
+      "text": "Trois phrases sur la Bourse en 2026. Une seule est fausse. Laquelle ?"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "**A.** La BRVM a gagné près de 45 % sur l'année.",
+        "**B.** Elle a perdu près de 17 % en moins de deux mois.",
+        "**C.** Une action a vu son prix divisé par dix du jour au lendemain, et personne n'a perdu un franc."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "Tu as choisi ? Raté : **les trois sont vraies.**"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Voilà 2026 à la BRVM, la Bourse que partagent nos huit pays : une année où l'on pouvait gagner beaucoup et avoir très peur, parfois la même semaine. Ça méritait mieux qu'un bilan. Ça méritait une cérémonie."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Au programme : le film de l'année en trente secondes, six trophées, les coulisses (mon propre portefeuille, pas glorieux), et un bingo pour 2027. Avec, à l'entracte, une invitation pour 30 d'entre vous. Installe-toi. Et bonne année."
+    },
+    {
+      "kind": "section",
+      "text": "🎬 LE FILM DE L'ANNÉE, EN 30 SECONDES"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Imagine un billet de **100 000 F** posé le 1er janvier 2026 sur toute la Bourse d'un coup : un petit morceau de chacune des sociétés cotées. Tu n'y touches plus. Le 31 décembre, tu regardes : il vaut **144 930 F**."
+    },
+    {
+      "kind": "paragraph",
+      "text": "**D'où sort ce chiffre ?** Du BRVM Composite, le thermomètre de la Bourse : un seul nombre qui résume l'évolution de toutes les actions cotées. En 2026, il a pris **+44,93 %**."
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Et encore, il manque les dividendes**, cette part des bénéfices que les sociétés versent à leurs actionnaires. En les comptant, le billet monte à **151 670 F**. Ce deuxième thermomètre a un nom anglais, le « Total Return » : **+51,67 %**. Retiens-le, il revient au cinquième trophée."
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Et c'est la troisième belle année de suite** : +28,89 % en 2024, +25,26 % en 2025. Le même billet posé début 2024 vaudrait environ **234 000 F**, hors dividendes."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Maintenant, la phrase qu'on ne prononce jamais dans une cérémonie : trois années comme celles-là ne sont pas la norme, et aucune ne dit quoi que ce soit sur 2027. Si tu as commencé à investir pendant cette période, tu n'as encore jamais vu une vraie mauvaise année."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Illustration sur les indices : un indice ne s'achète pas directement, et ce calcul ne compte ni frais ni impôts. Sources : BRVM, communiqué du 31/12/2026 (https://www.brvm.org/fr/mediacentre/actualites/changement-dechelle-pour-la-brvm-en-2026-un-bond-de-4493-et-un-record) et bulletin officiel de la cote du 31/12/2024, AllAfrica pour 2025, calculs FIRE Africa."
+    },
+    {
+      "kind": "section",
+      "text": "🏆 LA CÉRÉMONIE · SIX TROPHÉES"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Règle de la maison : aucun trophée ne récompense une action à acheter. Ici, on prime des histoires."
+    },
+    {
+      "kind": "h2",
+      "text": "🎢 Le grand huit de l'année"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Le 8 octobre, la Bourse est au plus haut de l'année. Le 30 novembre, elle a perdu **16,8 %**. Fin novembre, sept séances de baisse d'affilée, dont une à -3,32 % en une seule journée. Le billet de 100 000 F posé au sommet ? Environ 83 200 F."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Puis, les 1er et 2 décembre : +5,4 % en deux jours. Comme si de rien n'était."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Le détail qui change tout : cette chute a eu lieu **à l'intérieur** d'une année à +44,93 %. La plus belle année et la plus grosse frayeur, c'était la même année. Au 31 décembre, le marché reste 8,6 % sous son sommet d'octobre. On t'en parlait à chaud dans l'édition du 4 décembre (https://omaad.africa/fr/blog/indices-brvm/)."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Le BRVM Composite est passé de 548,41 points (08/10) à 456,03 (30/11). Sources : Richbourse, Le Jecos (séances des 23/11, 30/11 et 02/12/2026), calculs FIRE Africa."
+    },
+    {
+      "kind": "h2",
+      "text": "🪄 Le tour de magie de l'année : Sonatel"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Avant : 43 850 F l'action. Le lundi 26 octobre : 4 385 F. Un krach ? Non, un fractionnement : chaque action a été coupée en dix. Comme une pizza. Dix parts au lieu d'une, et pas un gramme de pizza en plus."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La première semaine a quand même été sportive : +7,2 % le lundi, -11,7 % sur les trois séances suivantes, +4,8 % le vendredi. Bilan : retour à 0,8 % du prix de départ."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Ce qui a vraiment changé, c'est le prix d'entrée, dix fois plus accessible. Et l'affluence : 14,6 milliards F échangés sur le marché le 28 octobre, contre 3,05 milliards par séance en moyenne cette année."
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Transparence :** je détiens des actions Sonatel. Je te raconte un événement de marché, pas une idée d'achat."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Sources : Le Jecos (26 au 30/10/2026), Richbourse, Forbes Afrique (28/10/2026)."
+    },
+    {
+      "kind": "h2",
+      "text": "🚪 La petite nouvelle : une 48ᵉ société cotée"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Le 24 septembre, Bridge Bank Group Côte d'Ivoire fait son entrée en Bourse. La BRVM passe de 47 à 48 sociétés cotées."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Oui, 48. La liste complète tient sur une page. C'est justement pour ça que chaque arrivée se fête : une société de plus, c'est un choix de plus pour toi."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Source : BRVM, cote officielle."
+    },
+    {
+      "kind": "h2",
+      "text": "🎭 Le grand écart de l'année : les secteurs"
+    },
+    {
+      "kind": "paragraph",
+      "text": "« En 2026, tout a monté. » Vraiment ? La BRVM range ses sociétés par familles, les secteurs. La première de la classe : les services publics, comme l'eau et l'électricité, à **+72,82 %**. La dernière : la consommation discrétionnaire, ces achats dont on se passe quand le budget est serré, à **-6,10 %**."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Une famille entière a donc perdu de l'argent l'année où le marché en gagnait près de 45 %. « La Bourse monte » n'a jamais voulu dire « tout monte »."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Source : BRVM, communiqué du 31/12/2026, indices sectoriels."
+    },
+    {
+      "kind": "h2",
+      "text": "🥊 Le match de l'année : les gérants contre le marché"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Un fonds (on dit aussi FCP), c'est un panier d'actions confié à un gérant professionnel, que tu paies pour ça. La question de fin d'année est donc simple : le pro a-t-il fait mieux que le marché tout seul ?"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Richbourse liste 128 fonds. Voici le haut du tableau des fonds en actions, avec leur gain depuis le 1er janvier, à la dernière valeur publiée :"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "**Attijari Actions** (Attijari AM) : +46,6 %, valeur du 28/12.",
+        "**FCP BOA Actions** (BOA AM) : +38,7 %, valeur du 24/12.",
+        "**Aurore Opportunités** (NSIA AM) : +36,8 %, valeur du 29/12.",
+        "**FCP Coris Actions** (Coris AM) : +35,2 %, valeur du 28/12.",
+        "**Le marché, dividendes compris, le 28/12** (BRVM Composite Total Return) : +45,5 %."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "Le bon adversaire, c'est le marché **dividendes compris**, puisqu'un fonds encaisse lui aussi des dividendes. Verdict : **un seul fonds passe devant, Attijari Actions**, et de peu : +46,6 % contre +45,5 % pour le marché le même jour, le 28 décembre. Il était déjà en tête fin août. Depuis, le marché a encore pris plus de 4 % sur les trois dernières séances de l'année ; la valeur des fonds à ces dates n'est pas encore publiée. Pour être juste avec les gérants : leur chiffre est affiché après leurs frais de gestion, alors que l'indice n'en paie aucun."
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Trois choses que le tableau ne dit pas.**"
+    },
+    {
+      "kind": "paragraph",
+      "text": "**1. L'automne a secoué les fonds aussi.** Fin août, six fonds en actions affichaient plus de 42 %. Aujourd'hui, un seul."
+    },
+    {
+      "kind": "paragraph",
+      "text": "**2. Le mien a dégringolé.** Transparence : je détiens des parts du FCP BAM Wurus (Baobab AM, qui n'est pas un partenaire). Sixième fin août, à +42,52 %. À la mi-décembre : 28ᵉ, à +22,79 %. Je n'ai pas encore l'explication, et je ne vais pas en inventer une."
+    },
+    {
+      "kind": "paragraph",
+      "text": "**3. Méfie-toi des photos périmées.** Dans le classement complet, le deuxième est le FCPE Sodefor, à +42,02 %... calculé sur une valeur du 21 août. Quatre mois de retard, dont tout l'automne. Un classement de fonds se lit avec les dates."
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Et sur la durée ?** Le média Actufin a fait le test sur 2024 et 2025 : sur 59 fonds de l'UEMOA, **4 seulement** ont battu leur référence deux années de suite. Leurs noms : FCP-1 Opti Placement, FCP Bridge Diversifié Croissance, FCP BAM Trésor et FCP Ecobank UEMOA Rendement. Le numéro 1 de 2026 n'en fait pas partie. Le champion d'une année n'est pas forcément celui de la suivante."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Ce n'est pas le procès des fonds. C'est trois réflexes : regarder la date, regarder les frais, et savoir à quoi on compare."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Fonds cités comme faits datés, jamais comme recommandations. Les dates de valeur varient d'un fonds à l'autre : c'est une photo, pas un palmarès. Sources : Richbourse, cours des OPCVM (https://www.richbourse.com/common/variation/opcvm), relevés du 23/12, du 16/12 et du 31/08/2026 · valeurs liquidatives du bulletin officiel de la cote BRVM du 30/12/2026, gains calculés par FIRE Africa, et Actufin, dossier du 14/10/2026 (https://actufin.com/dossier/test-actufin-fonds-uemoa-2026)."
+    },
+    {
+      "kind": "h2",
+      "text": "🧘 Le prix de la patience"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Portrait du lauréat : il verse la même somme chaque mois, à date fixe. Les initiés appellent ça le DCA. Lui appelle ça « mon virement »."
+    },
+    {
+      "kind": "paragraph",
+      "text": "En octobre, son versement est parti au plus haut de l'année. Fin novembre, au plus bas : avec la même somme, il a obtenu environ **20 % de marché en plus** (illustration sur l'indice, qui ne s'achète pas directement ; calcul FIRE Africa : 548,41 / 456,03)."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Il n'a rien prédit. Il n'a pas lu les gros titres. Il a juste gardé sa date. C'est le seul trophée de la soirée que tu peux gagner tous les ans."
+    },
+    {
+      "kind": "paragraph",
+      "text": "🎂 **Trophée d'honneur :** la BRVM elle-même, qui a eu 30 ans le 18 décembre. Créée en 1996 à Cotonou, premières cotations le 16 septembre 1998."
+    },
+    {
+      "kind": "section",
+      "text": "🎤 LES COULISSES · ET LE PRÉSENTATEUR, IL A FAIT COMBIEN ?"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Je n'allais pas distribuer des trophées sans montrer mon propre bulletin. Je publie mon portefeuille BRVM depuis juillet, en pourcentages uniquement. Voici mon année, sans filtre."
+    },
+    {
+      "kind": "list",
+      "items": [
+        "**8 septembre : +35,4 %.** Le genre de chiffre qui donne envie de se croire doué.",
+        "**9 novembre : +20,3 %.**",
+        "**2 décembre : +8,4 %.** Plus de la moitié de mes gains envolée en trois semaines.",
+        "**31 décembre : +10,3 %.**"
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "Précision honnête : ce chiffre est mon gain depuis mes achats, pas ma performance sur l'année. Il ne se compare donc pas aux +44,93 % du marché. Quatre de mes cinq lignes sont dans le vert, une est dans le rouge."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Ce que j'ai vendu pendant la baisse : rien. Ce que j'ai ressenti en regardant mon compte : exactement ce que tu imagines."
+    },
+    {
+      "kind": "section",
+      "text": "📱 L'ENTRACTE · LE CLUB DES 30, JE CHERCHE 30 TESTEURS ANDROID"
+    },
+    {
+      "kind": "h2",
+      "text": "En 2026, Omaad était un site. En 2027, il arrive dans ta poche."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Transparence, comme toujours : Omaad, c'est mon produit. L'application Android est prête à être testée. Avant de la publier pour tout le monde, j'ai besoin de **30 personnes** pour l'essayer en conditions réelles."
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Ce que je te demande :**"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "Un téléphone Android.",
+        "Installer l'application et la garder **au moins 2 semaines**.",
+        "Me dire ce qui casse, ce qui coince, ce qui manque. Deux lignes suffisent."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Ce que tu reçois :**"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "L'application avant tout le monde.",
+        "**Un mois d'Omaad Pro offert** à la sortie officielle de l'application.",
+        "Une ligne directe avec moi : chaque retour est lu."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Comment entrer dans le Club :** écris-moi à contact@omaad.africa, objet « Club des 30 », avec **l'adresse Gmail de ton compte Play Store** : celle de ton téléphone, pas forcément celle où tu lis cette newsletter. Je t'inscris, puis je t'envoie le lien d'installation par mail."
+    },
+    {
+      "kind": "paragraph",
+      "text": "30 places, pas une de plus. Les premiers arrivés sont les premiers servis."
+    },
+    {
+      "kind": "section",
+      "text": "🎲 L'AFTER · TON BINGO BRVM 2027"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Les bonnes résolutions tiennent jusqu'au 15 janvier. Un bingo, ça tient toute l'année. Voici seize choses qui peuvent t'arriver à la BRVM en 2027. Certaines dépendent de toi, d'autres te tomberont dessus. Coche-les au passage."
+    },
+    {
+      "kind": "paragraph",
+      "text": "**👀 Les découvertes**"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "**1.** Tu réalises qu'une société cotée fait partie de ton quotidien : ton forfait, ta facture, ta banque.",
+        "**2.** Tu lis un rapport annuel jusqu'à la page 10. Les photos comptent.",
+        "**3.** Tu prends une IA en flagrant délit d'erreur sur un chiffre.",
+        "**4.** Tu calcules tes frais en francs. Tu t'assois."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "**😅 Les épreuves**"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "**5.** Ton ordre attend toute la journée sans trouver preneur.",
+        "**6.** Une de tes lignes perd 10 %. Tu ne vends pas.",
+        "**7.** Tu ouvres ton compte trois fois dans la même journée. « Juste pour voir. »",
+        "**8.** Tu verses ta somme du mois un jour où tu n'en as aucune envie."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "**💬 Les conversations**"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "**9.** On te demande « c'est quoi, la BRVM ? » et tu réponds en moins d'une minute.",
+        "**10.** On te demande « j'achète quoi ? ». Tu réponds « ça dépend », et tu le penses.",
+        "**11.** On te propose un placement « garanti, 20 % par mois ». Tu souris et tu passes ton chemin.",
+        "**12.** Tu parles de dividendes à un repas de famille. Quelqu'un change de sujet."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "**🏅 Les exploits**"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "**13.** Tu reçois un dividende. Capture d'écran obligatoire.",
+        "**14.** Tu passes un mois entier sans regarder ton portefeuille.",
+        "**15.** Tu lis « la BRVM s'envole » ou « la BRVM s'effondre » dans un titre. Tu vas vérifier le chiffre.",
+        "**16.** Quelqu'un à qui tu as expliqué la BRVM te pose une question à laquelle tu ne sais pas répondre."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Le barème.** Une famille complète : tu es lancé. Deux familles : tu es rodé. Les seize cases : tu peux écrire cette newsletter à ma place."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Garde la carte. Rendez-vous le 1er janvier 2028 : on compte ensemble."
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Case 3, l'IA.** Une IA peut lire les comptes d'une société cotée et te sortir une analyse en quelques minutes. Elle peut aussi se tromper d'une ligne, avec le même aplomb. Elle lit, tu vérifies. Et si une IA te dit quoi acheter, méfie-toi d'elle."
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Case 4, les francs.** Celle-là, je l'ai cochée en 2026. Sur un de mes ordres d'achat, les frais ont pesé 1,4725 % : 1 134 F pour 77 010 F investis (mon avis d'opéré du 1er juin 2026). En pourcentage, ça ne fait rien. En francs, multiplié par douze versements, on commence à regarder."
+    },
+    {
+      "kind": "section",
+      "text": "🎬 LA VIDÉO À VOIR"
+    },
+    {
+      "kind": "video",
+      "title": "Analyser une action de la BRVM avec l'IA : mon prompt complet (gratuit)",
+      "episode": "",
+      "url": "https://youtu.be/GHyjvBrPONs",
+      "videoId": "GHyjvBrPONs",
+      "text": "Neuf minutes, en partage d'écran : quatre approches d'analyse connues adaptées à la BRVM, une note sur 10, le prompt lancé en direct, et ce que cinq analyses m'ont appris."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Le guide qui va avec est gratuit : 21 pages, avec le prompt à copier. De quoi cocher la case 3 dès ce week-end."
+    },
+    {
+      "kind": "ctas",
+      "items": [
+        {
+          "label": "Lire le guide du prompt",
+          "url": "https://omaad.africa/guides/guide-analyse-fondamentale-brvm.pdf"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "text": "✅ AVANT DE FERMER CETTE PAGE"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Deux lignes, sur papier ou dans tes notes : ton versement mensuel en 2027, en FCFA ; le jour du mois où il part."
+    },
+    {
+      "kind": "paragraph",
+      "text": "C'est ce bout de papier qui te fera cocher la case 8, le jour où tu n'en auras aucune envie."
+    },
+    {
+      "kind": "section",
+      "text": "📢 REJOINS LA COMMUNAUTÉ"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Entre deux éditions, la conversation continue à trois endroits. Zéro signal, zéro recommandation d'action : des chiffres sourcés et de la pédagogie, dans le même esprit que cette newsletter."
+    },
+    {
+      "kind": "resource",
+      "emoji": "📢",
+      "title": "Le canal WhatsApp « BRVM en clair »",
+      "meta": "",
+      "text": "les chiffres de la semaine à la BRVM, une notion expliquée simplement, le radar des dividendes, et chaque vidéo en avant-première.",
+      "url": "https://whatsapp.com/channel/0029VbCDskuICVfsnVXh5V0T",
+      "linkLabel": "Rejoindre le canal WhatsApp"
+    },
+    {
+      "kind": "resource",
+      "emoji": "👍",
+      "title": "La page Facebook FIRE Africa",
+      "meta": "",
+      "text": "les extraits des vidéos, les cartes pédagogiques, et les échanges avec la diaspora et le pays.",
+      "url": "https://www.facebook.com/profile.php?id=61593368832130",
+      "linkLabel": "Suivre la page Facebook"
+    },
+    {
+      "kind": "resource",
+      "emoji": "📸",
+      "title": "Le compte Instagram @kor_dickel",
+      "meta": "",
+      "text": "les carrousels pédagogiques et les extraits des vidéos en Reels.",
+      "url": "https://www.instagram.com/kor_dickel/",
+      "linkLabel": "Suivre sur Instagram"
+    },
+    {
+      "kind": "section",
+      "text": "🇬🇧 ENGLISH SUMMARY"
+    },
+    {
+      "kind": "summary",
+      "items": [
+        "2026 in thirty seconds: 100,000 FCFA spread across the whole BRVM on 1 January would be worth about 144,930 FCFA at year end (BRVM Composite +44.93%), or 151,670 FCFA with dividends reinvested (+51.67%). It is the third strong year in a row. Three such years are not the norm and say nothing about 2027.",
+        "Six awards: the roller coaster (-16.8% from the 8 October high to the 30 November low, inside a strongly positive year), the Sonatel 10-for-1 split (a cheaper ticket, no value created; I own Sonatel shares), a 48th listed company, one sector down 6.10% in a rising market, and fund managers against the market: only one equity fund, Attijari Actions, is ahead of the index with dividends on the same date (28 December). My own fund, FCP BAM Wurus, went from 6th in late August to 28th in mid-December.",
+        "A 2027 bingo card: sixteen things that may happen to a BRVM investor this year, from an order that waits all day to catching an AI making a mistake on a figure.",
+        "I am looking for 30 Android testers for the Omaad app, for at least two weeks. Email contact@omaad.africa with the subject \"Club des 30\" and the Gmail address of your Play Store account. Testers get one free month of Omaad Pro at launch."
+      ]
+    }
+  ]
+}

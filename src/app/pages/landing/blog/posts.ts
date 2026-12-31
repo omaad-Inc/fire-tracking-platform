@@ -47,6 +47,7 @@ const COVERS = [
     'assets/blog/covers/edition-014.jpg',
     'assets/blog/covers/edition-015.jpg',
     'assets/blog/covers/edition-016.jpg',
+    'assets/blog/covers/edition-017.jpg',
 ];
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -223,7 +224,7 @@ export const BLOG_POSTS: BlogPost[] = [
         slug: 'brvm-vs-sp500',
         title: 'BRVM vs S&P 500 : le match des rendements',
         subtitle: 'Édition #014 · FIRE Africa par Omaad',
-        date: '2027-01-01',
+        date: '2027-01-15',
         tags: ['BRVM', 'S&P 500', 'rendement', 'dividendes', 'risque de change', 'diaspora'],
         excerpt: 'Dans le mouvement FIRE, le S&P 500 est la référence absolue. Environ 10 % de rendement annualisé sur 30 ans, des frais d\'ETF à 0,03 %, une liquidité totale.…',
         readingMinutes: 4,
@@ -235,7 +236,7 @@ export const BLOG_POSTS: BlogPost[] = [
         slug: 'brvm-vs-cac-stoxx',
         title: 'BRVM vs CAC 40 / Stoxx 600 : le match européen',
         subtitle: 'Édition #015 · FIRE Africa par Omaad',
-        date: '2027-01-15',
+        date: '2027-02-01',
         tags: ['BRVM', 'CAC 40', 'Stoxx 600', 'PEA', 'corrélation', 'diaspora'],
         excerpt: 'Tout le monde compare la BRVM au S&P 500. Mais c\'est le mauvais benchmark. Le FCFA est arrimé à l\'euro à un taux fixe (655,957 FCFA = 1 €) depuis 1999. Ton…',
         readingMinutes: 4,
@@ -253,6 +254,18 @@ export const BLOG_POSTS: BlogPost[] = [
         readingMinutes: 6,
         coverImage: COVERS[16],
         contentPath: 'assets/blog/edition-016.json',
+    },
+    {
+        edition: '017',
+        slug: 'trophees-brvm-2026',
+        title: 'Les Trophées BRVM 2026 : le film de l\'année, six trophées et ton bingo 2027',
+        subtitle: 'Édition #017 · FIRE Africa par Omaad',
+        date: '2027-01-01',
+        tags: ['bilan 2026', 'BRVM Composite', 'Total Return', 'DCA', 'analyse avec l\'IA', 'FCP', 'testeurs Android', 'BRVM'],
+        excerpt: 'Trois phrases sur la Bourse en 2026, une seule est fausse. Six trophées pour revivre l\'année, les fonds face au marché, mon propre portefeuille, et un bingo en seize cases pour 2027. Plus un appel : 30 testeurs Android pour Omaad.',
+        readingMinutes: 14,
+        coverImage: COVERS[17],
+        contentPath: 'assets/blog/edition-017.json',
     },
 ];
 
