@@ -29,7 +29,7 @@ type Block =
     // a card that links out (no iframe: the CSP has no frame-src for YouTube,
     // and a click-to-YouTube card is lighter and privacy-clean). `videoId` is
     // null when the source only points at the channel (episode not out yet).
-    | { kind: 'video'; title: string; episode: string; url: string; videoId: string | null; text: string }
+    | { kind: 'video'; title: string; episode: string; url: string; videoId: string | null; text: string; poster?: string }
     | { kind: 'ctas'; items: { label: string; url: string }[] }
     | { kind: 'summary'; items: string[] }
     | { kind: 'callout'; text: string; label?: string; url?: string };
@@ -42,7 +42,7 @@ interface RBlock {
     text?: string;
     value?: string; label?: string; source?: string;
     emoji?: string; title?: string; meta?: string; url?: string | null; linkLabel?: string;
-    episode?: string; videoId?: string | null;
+    episode?: string; videoId?: string | null; poster?: string;
     items?: { emoji: string; term: string; desc: string }[];
     ctaItems?: { label: string; url: string }[];
     safe?: SafeHtml;
@@ -183,10 +183,10 @@ interface RBlock {
                                            class="group block my-8 rounded-2xl overflow-hidden border border-surface-200 dark:border-surface-800 bg-surface-0 dark:bg-surface-900 hover:border-ochre-500/60 hover:shadow-lg hover:shadow-brand-100/40 dark:hover:shadow-black/40 transition-all no-underline">
                                             <div class="relative aspect-video overflow-hidden bg-brand-900">
                                                 @if (b.videoId) {
-                                                    <!-- YouTube's own poster (img-src allows https:). If it cannot load, the
+                                                    <!-- Self-hosted poster when the build saved one (b.poster), else YouTube's own. If it cannot load, the
                                                          navy plate + play button below is the card, never a broken image. -->
-                                                    <img [src]="'https://i.ytimg.com/vi/' + b.videoId + '/hqdefault.jpg'" alt=""
-                                                         width="480" height="360" loading="lazy" decoding="async"
+                                                    <img [src]="b.poster || 'https://i.ytimg.com/vi/' + b.videoId + '/hqdefault.jpg'" alt=""
+                                                         width="1280" height="720" loading="lazy" decoding="async"
                                                          class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                                                          (error)="hideBrokenImage($event)" />
                                                 }
